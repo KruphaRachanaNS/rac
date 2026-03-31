@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Hack</title>
+
+<style>
+body {
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  text-align: center;
+  margin: 0;
+}
+
+h1 { color: red; }
+
+.progress-bar {
+  width: 80%;
+  height: 20px;
+  border: 1px solid #00ff00;
+  margin: 20px auto;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: #00ff00;
+}
+
+pre {
+  text-align: left;
+  width: 80%;
+  margin: auto;
+  height: 200px;
+  overflow: hidden;
+}
+
+/* FAKE POPUP */
+.popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: red;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 0 15px red;
+  animation: fade 0.5s ease-in-out;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body onclick="startPrank()">
+
+<h1>⚠ SYSTEM BREACH DETECTED ⚠</h1>
+<p id="status">Tap anywhere to start...</p>
+
+<div class="progress-bar">
+  <div id="progress"></div>
+</div>
+
+<pre id="code"></pre>
+
+<audio id="sound" src="hack.mp3" loop></audio>
+
+<script>
+let progress = 0;
+let started = false;
+
+let bar = document.getElementById("progress");
+let status = document.getElementById("status");
+let code = document.getElementById("code");
+let sound = document.getElementById("sound");
+
+let lines = [
+ "Accessing database...",
+ "Bypassing firewall...",
+ "Decrypting passwords...",
+ "Uploading virus...",
+ "Tracking device...",
+ "Extracting files..."
+];
+
+// START
+function startPrank() {
+  if (started) return;
+  started = true;
+
+  // Fullscreen
+  document.documentElement.requestFullscreen().catch(()=>{});
+
+  // Sound
+  sound.play().catch(()=>{});
+
+  // Ask notification permission
+  if (Notification.permission !== "granted") {
+    Notification.requestPermission();
+  }
+
+  status.innerHTML = "Hacking started...";
+  runHack();
+
+  // Start popup spam
+  setInterval(showPopup, 1500);
+}
+
+// FAKE POPUP
+function showPopup() {
+  let popup = document.createElement("div");
+  popup.className = "popup";
+  popup.innerText = "⚠ Data Breach Detected!";
+  document.body.appendChild(popup);
+
+  setTimeout(() => popup.remove(), 2000);
+
+  // REAL notification (if allowed)
+  if (Notification.permission === "granted") {
+    new Notification("⚠ System Alert!", {
+      body: "Unauthorized access detected!"
+    });
+  }
+}
+
+// HACK PROGRESS
+function runHack() {
+  if(progress < 100){
+    progress += Math.random()*7;
+    bar.style.width = progress + "%";
+
+    let line = lines[Math.floor(Math.random()*lines.length)];
+    code.innerHTML += line + "\\n";
+
+    setTimeout(runHack, 300);
+  } else {
+    finish();
+  }
+}
+
+// FINAL
+function finish() {
+  sound.pause();
+
+  document.body.innerHTML = `
+    <h1 style="color:red;">☠ SYSTEM FULLY HACKED ☠</h1>
+    <p>All files accessed...</p>
+    <p>Device compromised...</p>
+  `;
+
+  setTimeout(() => {
+    document.body.innerHTML = `
+      <h1>😂 APRIL FOOL 😂</h1>
+      <h2>Your device is safe!</h2>
+    `;
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
